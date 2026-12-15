@@ -55,7 +55,7 @@ body{background:#3d070a;font-family:'Gotu','Georgia',serif;color:var(--gold-l);l
 
 /* nav */
 .nav{position:sticky;top:0;z-index:50;display:flex;background:rgba(58,6,9,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(226,189,128,.28)}
-.nav a{flex:1;text-align:center;color:var(--gold-l);text-decoration:none;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:1rem .1rem .95rem;position:relative;opacity:.68;transition:opacity .2s;white-space:nowrap}
+.nav a{flex:1;text-align:center;color:var(--gold-l);text-decoration:none;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;padding:1rem .1rem .95rem;position:relative;opacity:.68;transition:opacity .2s;white-space:nowrap}
 .nav a:hover,.nav a:focus-visible{opacity:1}
 .nav a.on{opacity:1}
 .nav a.on:after{content:"";position:absolute;left:28%;right:28%;bottom:.5rem;height:2px;border-radius:2px;background:var(--gold)}
@@ -251,6 +251,23 @@ html.js .cal{display:inline-block}
 #baarat .km{right:-2.4rem;bottom:-1.4rem;width:58%;aspect-ratio:1;background-image:var(--i-kumkum)}
 
 /* ---------- venue ---------- */
+#itinerary{padding:3.4rem 0 3.2rem;text-align:center}
+#itinerary .in-front{padding:0 1.6rem}
+#itinerary .label{font-size:.62rem;font-weight:400;text-transform:uppercase;letter-spacing:.42em;opacity:.7}
+#itinerary h2{font-family:'Alex Brush',cursive;font-weight:400;font-size:2.3rem;line-height:1.2;color:var(--gold-l);margin-top:.5rem}
+#itinerary .sub{font-size:.76rem;opacity:.85;margin-top:.5rem;letter-spacing:.04em}
+#itinerary .itw{margin-top:1.5rem}
+#itinerary .itr{list-style:none;display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:.4rem 7% .9rem;margin:0;scrollbar-width:none}
+#itinerary .itr::-webkit-scrollbar{display:none}
+#itinerary .itr li{flex:0 0 86%;max-width:26rem;scroll-snap-align:center}
+#itinerary .itr img{display:block;width:100%;height:auto;border-radius:.4rem;box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 1px rgba(226,189,128,.4);background:#f6ecd6}
+#itinerary .itd{display:flex;justify-content:center;gap:.45rem;margin-top:.3rem}
+#itinerary .itd i{width:.4rem;height:.4rem;border-radius:50%;background:var(--gold-l);opacity:.3;transition:opacity .2s,transform .2s}
+#itinerary .itd i.on{opacity:1;transform:scale(1.35)}
+#itinerary .itc{font-size:.62rem;letter-spacing:.3em;opacity:.7;margin-top:.55rem}
+#itinerary .itbtn{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:1.6rem;color:var(--gold-l);text-decoration:none;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;text-align:center;line-height:1.4;padding:.85rem .9rem;border:1px solid var(--gold);border-radius:.3rem}
+#itinerary .itbtn:hover,#itinerary .itbtn:focus-visible{background:var(--gold);color:var(--red-d)}
+#itinerary .itbtn svg{width:1.1rem;height:1.1rem;flex:none}
 #venue{text-align:left;padding-bottom:6rem}
 #venue h2{font-family:'Alex Brush',cursive;font-weight:400;font-size:1.9rem;line-height:1.2;color:var(--gold-l);margin-top:.6rem}
 #venue .addr{font-size:clamp(.62rem,2.95vw,.8rem);line-height:1.75;margin-top:1rem;white-space:nowrap}
@@ -312,7 +329,6 @@ html.js .cal{display:inline-block}
 @media (prefers-reduced-motion:reduce){#mayra .jh,.st,#dj .paint{animation:none}}
 
 footer{background:var(--red-d);text-align:center;padding:2rem 1rem 2.4rem;color:var(--gold);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;position:relative}
-footer .gift{display:block;max-width:20rem;margin:1.1rem auto 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.05rem;letter-spacing:.02em;line-height:1.35;text-transform:none;color:var(--gold-l)}
 footer .script{font-size:1.7rem;text-transform:none;letter-spacing:0;display:block;margin-bottom:.3rem}
 
 /* reveal */
@@ -338,6 +354,7 @@ html.js .rv.in{opacity:1;transform:none}
 <nav class="nav" id="nav" aria-label="Sections">
   <a href="#cover" data-k="home" class="on">Home</a>
   <a href="#mayra" data-k="events">Events</a>
+  <a href="#itinerary" data-k="itinerary">Itinerary</a>
   <a href="#venue" data-k="venue">Venue</a>
   <a href="#family" data-k="family">Our Family</a>
 </nav>
@@ -489,6 +506,23 @@ html.js .rv.in{opacity:1;transform:none}
 </section>
 
 <!-- ============ VENUE ============ -->
+<!-- ============ ITINERARY ============ -->
+<section class="card blue" id="itinerary" data-k="itinerary">
+  <div class="in-front rv">
+    <div class="label">Itinerary</div>
+    <h2>Your Wedding Days</h2>
+    <p class="sub">Swipe to see the schedule, day by day</p>
+  </div>
+  <div class="itw">
+    <ol class="itr" id="itr" tabindex="0" aria-label="Itinerary pages"><li><img src="itinerary-1.webp" width="952" height="1340" alt="Itinerary page 1 of 4"></li><li><img src="itinerary-2.webp" width="952" height="1340" alt="Itinerary page 2 of 4" loading="lazy"></li><li><img src="itinerary-3.webp" width="952" height="1340" alt="Itinerary page 3 of 4" loading="lazy"></li><li><img src="itinerary-4.webp" width="952" height="1340" alt="Itinerary page 4 of 4" loading="lazy"></li></ol>
+    <div class="itd" id="itd" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="itc" id="itc" aria-live="polite">1 / 4</div>
+  </div>
+  <div class="in-front rv">
+    <a class="itbtn" href="Itinerary.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3H12ZM5 19h14v2H5v-2Z"/></svg><span>Open / download itinerary (PDF)</span></a>
+  </div>
+</section>
+
 <section class="card red" id="venue" data-k="venue">
   <div class="banner"></div>
   <div class="in-front rv">
@@ -536,7 +570,7 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="art cm"></div>
 </section>
 
-<footer><span class="script">Ishika &amp; Rituraj</span>18 – 19 December 2026<span class="gift">Grace us with your presence and blessings. No gifts, please!</span></footer>
+<footer><span class="script">Ishika &amp; Rituraj</span>18 – 19 December 2026</footer>
 </main>
 <button class="music" id="music" hidden aria-label="Play music" title="Play music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <audio id="bgm" loop preload="none"></audio>
@@ -579,6 +613,10 @@ var LOCATION = "Via Lakhela Lakeview Resort, Pratap Marg, Fort Road, Kumbhalgarh
       var no=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setOn(e.target.dataset.k)})},{rootMargin:'-42% 0px -55% 0px'});
       document.querySelectorAll('.card[data-k]').forEach(function(c){no.observe(c)});
     }
+    /* itinerary dots */
+    (function(){var r=document.getElementById('itr');if(!r)return;var d=document.querySelectorAll('#itd i'),c=document.getElementById('itc'),L=r.children.length;
+      function upd(){var w=r.children[0].getBoundingClientRect().width+12,i=Math.max(0,Math.min(L-1,Math.round(r.scrollLeft/w)));d.forEach(function(x,k){x.classList.toggle('on',k===i)});c.textContent=(i+1)+' / '+L}
+      r.addEventListener('scroll',function(){window.requestAnimationFrame(upd)},{passive:true});upd()})();
     /* music (downloads only when a guest taps play) */
     var a=document.getElementById('bgm'),m=document.getElementById('music');
     if(MUSIC_FILE){
